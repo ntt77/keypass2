@@ -1,0 +1,409 @@
+@import '@blueprintjs/core/lib/css/blueprint.css';
+
+:root {
+  /* Fonts */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Surfaces & Borders */
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --surface-subtle: rgba(246, 248, 250, 0.85);
+  --surface-dialog: #f6f7f9;
+  --border-card: rgba(0, 0, 0, 0.12);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-faint: rgba(0, 0, 0, 0.06);
+
+  /* Text */
+  --text-group-header: #1e293b;
+  --text-muted: #5c7080;
+
+  /* Card & Chrome */
+  --card-radius: 12px;
+  --category-height: 24px;
+
+  /* Credential Tree / Group List */
+  --group-gap: 8px;
+  --group-indent: 16px;
+  --entry-icon-box-size: 28px;
+  --entry-icon-radius: 6px;
+  --icon-bg: rgba(0, 0, 0, 0.04);
+  --icon-border: rgba(0, 0, 0, 0.08);
+
+  /* Typography */
+  --search-font-size: 11pt;
+  --category-font-size: 8pt;
+  --group-header-size: 11pt;
+  --entry-title-size: 10pt;
+  --entry-subtitle-size: 9pt;
+  --action-btn-font-size: 9pt;
+
+  /* Action Buttons (F1, F2, F3, Enter) */
+  --action-btn-height: 22px;
+  --action-btn-min-width: 26px;
+
+  /* Scrollbars */
+  --scrollbar-size: 5px;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* Desktop Window Root */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--font-sans);
+}
+
+/* Palette Card (Spotlight Glassmorphism Frame) */
+.palette-root {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.palette-card {
+  width: 100%;
+  height: 100%;
+  background: var(--surface-card) !important;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-card) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+/* Search Bar */
+.palette-search {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.palette-search [class*='-input'] {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: var(--search-font-size) !important;
+}
+
+.palette-search [class*='-input-left-container'],
+.palette-search [class*='-input-action'] {
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Categories Bar */
+.palette-categories {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border-faint);
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.palette-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.palette-categories [class*='-button-group'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.palette-categories button {
+  font-size: var(--category-font-size) !important;
+  font-weight: 500 !important;
+  font-family: inherit !important;
+  min-height: var(--category-height) !important;
+  height: var(--category-height) !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+.palette-categories button [class*='-button-text'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Credential List */
+.palette-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.credential-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.credential-group + .credential-group {
+  margin-top: var(--group-gap);
+}
+
+.credential-group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 3px;
+  font-size: var(--group-header-size);
+  font-weight: 600;
+  color: var(--text-group-header);
+}
+
+.credential-group-items {
+  padding-left: var(--group-indent);
+}
+
+.credential-entry-item {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.credential-entry-item .bp6-entity-title-title {
+  font-size: var(--entry-title-size);
+  font-weight: 500;
+}
+
+.credential-entry-item .bp6-entity-title-subtitle {
+  font-size: var(--entry-subtitle-size);
+}
+
+.credential-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.credential-actions .bp6-button {
+  min-height: var(--action-btn-height);
+  min-width: var(--action-btn-min-width);
+  padding: 0 5px;
+  font-size: var(--action-btn-font-size);
+  font-weight: 600;
+}
+
+.credential-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--entry-icon-box-size);
+  height: var(--entry-icon-box-size);
+  border-radius: var(--entry-icon-radius);
+  background: var(--icon-bg);
+  border: 1px solid var(--icon-border);
+}
+
+/* Footer Status Bar */
+.palette-footer {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.palette-footer-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.palette-footer-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.palette-footer-count {
+  font-size: var(--entry-title-size);
+}
+
+.palette-footer-label {
+  font-size: var(--entry-subtitle-size);
+}
+
+.palette-footer-label-bold {
+  font-weight: 600;
+}
+
+/* Header helpers */
+.palette-search-input-wrap {
+  flex: 1;
+}
+
+.palette-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-left: 10px;
+  padding-right: 6px;
+  pointer-events: none;
+}
+
+.palette-shortcut-tag {
+  font-size: var(--entry-subtitle-size);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Credential List extras */
+.credential-custom-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.credential-otp-tag {
+  font-size: var(--entry-subtitle-size);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.credential-config-callout {
+  margin-bottom: 8px;
+  font-size: var(--entry-title-size);
+}
+
+.credential-config-callout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.credential-config-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Unlock View */
+.unlock-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.unlock-form {
+  width: 100%;
+  max-width: 300px;
+}
+
+.unlock-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.unlock-title {
+  font-weight: 600;
+  font-size: var(--search-font-size);
+}
+
+.unlock-error {
+  margin-bottom: 10px;
+  font-size: var(--entry-title-size);
+}
+
+/* Dialog Shell */
+.dialog-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--surface-dialog);
+}
+
+.dialog-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialog-footer {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dialog-form-group-last {
+  margin-bottom: 0;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
