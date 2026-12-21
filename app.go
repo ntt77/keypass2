@@ -19,7 +19,7 @@ type CredentialItem = vault.CredentialItem
 type VaultStatus = vault.VaultStatus
 
 // AppVersion is the application version (can be overridden at build time via -ldflags "-X main.AppVersion=...")
-var AppVersion = "3"
+var AppVersion = "1.0.26355"
 
 // GetAppVersion returns the current application version
 func (a *App) GetAppVersion() string {

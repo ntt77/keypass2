@@ -51,7 +51,7 @@ func readConfigVersion(path string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	re := regexp.MustCompile(`(?m)^\s*version:\s*'([^']+)'`)
+	re := regexp.MustCompile(`(?m)^[ \t]+version:\s*'([^']+)'`)
 	m := re.FindSubmatch(raw)
 	if len(m) < 2 {
 		return "", nil
