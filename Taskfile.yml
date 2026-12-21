@@ -40,12 +40,39 @@ tasks:
   clean:
     summary: Cleans build artifacts and generated bindings
     cmds:
-      - cmd: powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue '{{.BIN_DIR}}', 'frontend/dist', 'frontend/bindings'; Remove-Item -Force -ErrorAction SilentlyContinue '*.syso'"
+      - cmd: powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue '{{.BIN_DIR}}', 'release', 'frontend/dist', 'frontend/bindings'; Remove-Item -Force -ErrorAction SilentlyContinue '*.syso'"
         platforms: [windows]
-      - cmd: rm -rf "{{.BIN_DIR}}" frontend/dist frontend/bindings *.syso
+      - cmd: rm -rf "{{.BIN_DIR}}" release frontend/dist frontend/bindings *.syso
         platforms: [linux, darwin]
 
   install:msix:tools:
     summary: Installs tools required for Windows MSIX packaging
     cmds:
       - task: windows:install:msix:tools
+
+  release:
+    summary: Cleans, builds, and packages a release archive into release/
+    cmds:
+      - task: clean
+      - task: '{{.GOOS}}:release'
+
+  windows:release:
+    internal: true
+    deps:
+      - task: windows:build
+    vars:
+      ARCH_NAME: '{{.ARCH | default ARCH}}'
+    cmds:
+      - powershell -NoProfile -Command '$ver = (Get-Content build/config.yml | Select-String -Pattern "^\s+version:\s*\x27([^\x27]+)\x27" | Select-Object -First 1).Matches[0].Groups[1].Value; New-Item -ItemType Directory -Force -Path release | Out-Null; $out = "release/{{.APP_NAME}}-v$ver-windows-{{.ARCH_NAME}}.zip"; Compress-Archive -Path "{{.BIN_DIR}}/{{.APP_NAME}}.exe" -DestinationPath $out -Force; Write-Host "Created $out"'
+
+  darwin:release:
+    internal: true
+    deps:
+      - task: darwin:package:dmg
+    cmds:
+      - cmd: |
+          VER=$(grep -E '^[[:space:]]+version:' build/config.yml | head -n1 | sed -E "s/.*'([^']+)'.*/\1/")
+          ARCH_NAME="{{.ARCH | default ARCH}}"
+          mkdir -p release
+          cp "{{.BIN_DIR}}/{{.APP_NAME}}.dmg" "release/{{.APP_NAME}}-v${VER}-darwin-${ARCH_NAME}.dmg"
+          echo "Created release/{{.APP_NAME}}-v${VER}-darwin-${ARCH_NAME}.dmg"

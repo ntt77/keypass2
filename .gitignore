@@ -1,6 +1,7 @@
 # Build outputs & task runner caches
 .task/
 bin/
+release/
 build/bin/
 /dist/
 *.exe
