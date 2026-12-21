@@ -39,7 +39,7 @@ func applyLockStateLocked(pinConfigured, unlocked bool) {
 	if unlocked {
 		mLockUnlock.SetTitle("Lock")
 	} else {
-		mLockUnlock.SetTitle("Unlock...")
+		mLockUnlock.SetTitle("Unlock")
 	}
 	mLockUnlock.Show()
 }

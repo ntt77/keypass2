@@ -14,7 +14,6 @@
 
   /* Text */
   --text-group-header: #1e293b;
-  --text-muted: #5c7080;
 
   /* Card & Chrome */
   --card-radius: 12px;
@@ -278,15 +277,7 @@ body,
   font-size: var(--entry-subtitle-size);
 }
 
-.palette-footer-label-bold {
-  font-weight: 600;
-}
-
 /* Header helpers */
-.palette-search-input-wrap {
-  flex: 1;
-}
-
 .palette-search-icon {
   display: inline-flex;
   align-items: center;
@@ -298,9 +289,9 @@ body,
 }
 
 .palette-shortcut-tag {
+  flex-shrink: 0;
   font-size: var(--entry-subtitle-size);
   font-weight: 500;
-  color: var(--text-muted);
 }
 
 /* Credential List extras */

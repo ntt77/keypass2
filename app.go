@@ -18,6 +18,14 @@ type CredentialItem = vault.CredentialItem
 // VaultStatus aliases vault.VaultStatus so bindings remain consistent
 type VaultStatus = vault.VaultStatus
 
+// AppVersion is the application version (can be overridden at build time via -ldflags "-X main.AppVersion=...")
+var AppVersion = "3"
+
+// GetAppVersion returns the current application version
+func (a *App) GetAppVersion() string {
+	return AppVersion
+}
+
 // App struct manages application state, window visibility, credentials, and autofill actions
 type App struct {
 	app               *application.App

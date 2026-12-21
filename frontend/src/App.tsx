@@ -2,7 +2,7 @@ import { useRef, useEffect, useState, useCallback } from 'react';
 import { Card, Elevation } from '@blueprintjs/core';
 import { Events } from '@wailsio/runtime';
 import { VaultUpdated } from '../bindings/events';
-import { GetActivationShortcut, GetVaultStatus, OpenDatabaseDialog, ReloadVault } from '../bindings/keypass2/app';
+import { GetActivationShortcut, GetAppVersion, GetVaultStatus, OpenDatabaseDialog, ReloadVault } from '../bindings/keypass2/app';
 import { useCredentials } from './hooks/useCredentials';
 import { usePaletteLifecycle } from './hooks/usePaletteLifecycle';
 import { usePaletteNavigation } from './hooks/usePaletteNavigation';
@@ -17,6 +17,7 @@ const App = () => {
   const pinInputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [shortcutHint, setShortcutHint] = useState('');
+  const [appVersion, setAppVersion] = useState('');
   const [isReloading, setIsReloading] = useState(false);
   const [vaultConfigured, setVaultConfigured] = useState(false);
   const [pinConfigured, setPinConfigured] = useState(false);
@@ -46,12 +47,13 @@ const App = () => {
 
   const refreshVault = useCallback(async () => {
     try {
-      const [status, hint] = await Promise.all([GetVaultStatus(), GetActivationShortcut()]);
+      const [status, hint, ver] = await Promise.all([GetVaultStatus(), GetActivationShortcut(), GetAppVersion()]);
       setVaultConfigured(status.configured);
       setPinConfigured(status.pinConfigured);
       setVaultUnlocked(status.unlocked);
       setConfigError(status.configError || '');
       if (hint) setShortcutHint(hint);
+      if (ver) setAppVersion(ver);
     } catch {
       // ignore
     }
@@ -118,6 +120,9 @@ const App = () => {
           onReload={handleReload}
           isReloading={isReloading}
           disabled={isLockedConfigured}
+          pinConfigured={pinConfigured}
+          unlocked={vaultUnlocked}
+          onFocusUnlock={() => setTimeout(() => pinInputRef.current?.focus(), 50)}
         />
 
         {isLockedConfigured ? (
@@ -151,7 +156,7 @@ const App = () => {
           </>
         )}
 
-        <PaletteFooter itemCount={filteredCredentials.length} />
+        <PaletteFooter itemCount={filteredCredentials.length} version={appVersion} />
       </Card>
     </div>
   );
